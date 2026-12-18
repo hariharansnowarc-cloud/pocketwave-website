@@ -32,8 +32,8 @@ body.mkt {
 .topbar .who strong { display: block; color: var(--text); font-size: 14px; }
 
 /* ---- Tabs ---- */
-.tabs { display: flex; gap: 4px; flex-wrap: nowrap; overflow-x: auto; margin: 12px 0 20px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; scrollbar-width: thin; }
-.tabs button { background: transparent; color: var(--muted); border: 0; white-space: nowrap; padding: 8px 14px; border-radius: 9px; font-weight: 600; }
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; margin: 12px 0 20px; padding: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; scrollbar-width: thin; }
+.tabs button { background: transparent; color: var(--muted); border: 0; white-space: nowrap; padding: 8px 12px; border-radius: 9px; font-weight: 600; }
 .tabs button:hover { color: var(--text); background: var(--bg); }
 .tabs button.on { background: var(--bg); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .tabs.sub { background: transparent; border: 0; padding: 0; border-bottom: 1px solid var(--border); border-radius: 0; gap: 2px; margin: 4px 0 18px; }
@@ -176,4 +176,11 @@ button.ghost.small { color: var(--brand); }
   .card { padding: 16px; }
   .filters .field, .filters .field.wide { width: calc(50% - 5px); }
   .list-item { flex-wrap: wrap; }
+}
+
+/* Phones: every section stays visible (tabs wrap instead of scrolling sideways out of sight). */
+@media (max-width: 640px) {
+  .tabs button { padding: 7px 10px; font-size: 14px; }
+  .tabs.sub button { padding: 7px 9px; }
+  .topbar h1 { font-size: 24px; }
 }
